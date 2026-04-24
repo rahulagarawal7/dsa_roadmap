@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DSA Interview Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b0c0f;
+    --bg2: #111318;
+    --bg3: #1a1d24;
+    --bg4: #222630;
+    --border: #2a2e3a;
+    --border2: #353a49;
+    --text: #e8eaf0;
+    --text2: #9098b0;
+    --text3: #5a6278;
+    --accent: #6c63ff;
+    --accent2: #8b85ff;
+    --accent-glow: rgba(108, 99, 255, 0.18);
+    --green: #22d3a0;
+    --green-bg: rgba(34, 211, 160, 0.08);
+    --amber: #f5a623;
+    --amber-bg: rgba(245, 166, 35, 0.08);
+    --red: #ff5e5e;
+    --red-bg: rgba(255, 94, 94, 0.08);
+    --blue: #4ea8de;
+    --blue-bg: rgba(78, 168, 222, 0.08);
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --r: 10px;
+    --r2: 14px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 260px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .sidebar-logo {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .logo-title {
+    font-family: var(--font-head);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .sidebar-progress {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .prog-label {
+    font-size: 11px;
+    color: var(--text3);
+    font-family: var(--font-mono);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .prog-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebar-nav { padding: 12px 0; flex: 1; }
+
+  .phase-nav-item {
+    display: block;
+    padding: 8px 24px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text3);
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .phase-nav-item:hover { color: var(--text2); background: var(--bg3); }
+  .phase-nav-item.active { color: var(--accent2); border-left-color: var(--accent); background: var(--accent-glow); }
+
+  .phase-nav-label { font-family: var(--font-mono); font-size: 9px; color: var(--text3); display: block; margin-bottom: 1px; }
+
+  /* ─── MAIN ─── */
+  .main {
+    margin-left: 260px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 60px 48px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(108,99,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span { color: var(--accent2); }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text2);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .stat-label { font-size: 12px; color: var(--text3); line-height: 1.3; }
+
+  /* ─── CONTENT ─── */
+  .content { padding: 40px 48px 80px; }
+
+  /* ─── PHASE SECTION ─── */
+  .phase-section { margin-bottom: 48px; }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .phase-badge {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head);
+    font-size: 15px; font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .phase-info { flex: 1; }
+  .phase-name {
+    font-family: var(--font-head);
+    font-size: 20px; font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .phase-meta { font-size: 12px; color: var(--text3); }
+
+  .phase-done-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text3);
+    padding: 4px 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  /* ─── TOPIC GRID ─── */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+
+  /* ─── TOPIC CARD ─── */
+  .topic-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .topic-card:hover { border-color: var(--border2); box-shadow: 0 4px 24px rgba(0,0,0,0.3); }
+  .topic-card.done { border-color: rgba(34, 211, 160, 0.3); }
+  .topic-card.done .topic-card-header { background: linear-gradient(135deg, rgba(34,211,160,0.05), transparent); }
+
+  .topic-card-header {
+    padding: 16px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .check-btn {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border2);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s;
+    color: transparent;
+    font-size: 12px;
+  }
+
+  .check-btn:hover { border-color: var(--green); }
+  .topic-card.done .check-btn { background: var(--green); border-color: var(--green); color: #0b0c0f; }
+
+  .topic-title-wrap { flex: 1; }
+
+  .topic-title {
+    font-family: var(--font-head);
+    font-size: 14px; font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .topic-card.done .topic-title { color: var(--text2); text-decoration: line-through; text-decoration-color: var(--text3); }
+
+  .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .tag-vh { background: rgba(108,99,255,0.15); color: var(--accent2); }
+  .tag-h { background: rgba(78,168,222,0.15); color: var(--blue); }
+  .tag-m { background: rgba(245,166,35,0.12); color: var(--amber); }
+  .tag-l { background: rgba(90,98,120,0.3); color: var(--text3); }
+  .tag-easy { background: var(--green-bg); color: var(--green); }
+  .tag-medium { background: var(--amber-bg); color: var(--amber); }
+  .tag-hard { background: var(--red-bg); color: var(--red); }
+
+  .expand-toggle {
+    padding: 6px 18px 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text3);
+    cursor: pointer;
+    border-top: 1px solid var(--border);
+    transition: color 0.2s;
+    user-select: none;
+  }
+
+  .expand-toggle:hover { color: var(--accent2); }
+
+  .expand-arrow { transition: transform 0.25s; font-size: 10px; }
+  .expand-arrow.open { transform: rotate(180deg); }
+
+  /* ─── TOPIC DETAIL ─── */
+  .topic-detail {
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    display: none;
+  }
+
+  .topic-detail.open { display: block; }
+
+  .detail-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+  }
+
+  .detail-tab {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    color: var(--text3);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .detail-tab:hover { color: var(--text2); }
+  .detail-tab.active { color: var(--accent2); border-bottom-color: var(--accent); }
+
+  .detail-pane { display: none; padding: 16px 18px; }
+  .detail-pane.active { display: block; }
+
+  /* Patterns */
+  .pattern-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 0;
+    font-size: 13px;
+    color: var(--text2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pattern-item:last-child { border-bottom: none; }
+  .pattern-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 6px; flex-shrink: 0; }
+
+  /* Problems */
+  .problem-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .problem-row:last-child { border-bottom: none; }
+
+  .prob-check {
+    width: 16px; height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border2);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 10px;
+    color: transparent;
+    transition: all 0.2s;
+  }
+
+  .prob-check:hover { border-color: var(--green); }
+  .prob-check.checked { background: var(--green); border-color: var(--green); color: #0b0c0f; }
+  .prob-name { font-size: 13px; color: var(--text2); flex: 1; }
+  .prob-check.checked + .prob-name { color: var(--text3); text-decoration: line-through; }
+
+  /* Notes */
+  .notes-area {
+    width: 100%;
+    min-height: 100px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    padding: 12px;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+
+  .notes-area:focus { border-color: var(--accent); }
+  .notes-area::placeholder { color: var(--text3); }
+
+  .save-note-btn {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 6px 14px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .save-note-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+  .save-indicator { font-size: 11px; color: var(--green); margin-left: 10px; opacity: 0; transition: opacity 0.3s; }
+  .save-indicator.show { opacity: 1; }
+
+  /* My Questions Tab */
+  .add-question-form {
+    display: grid;
+    grid-template-columns: 1fr 120px 90px;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .q-input, .q-select {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 12px;
+    padding: 7px 10px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .q-input:focus, .q-select:focus { border-color: var(--accent); }
+  .q-input::placeholder { color: var(--text3); }
+  .q-select option { background: var(--bg3); }
+
+  .add-q-btn {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 7px 14px;
+    background: var(--bg3);
+    color: var(--accent2);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .add-q-btn:hover { background: var(--accent-glow); }
+
+  .question-list { display: flex; flex-direction: column; gap: 6px; }
+
+  .question-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: fadeIn 0.2s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .q-status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .q-name { font-size: 12px; color: var(--text2); flex: 1; }
+  .q-platform { font-family: var(--font-mono); font-size: 10px; color: var(--text3); padding: 2px 6px; background: var(--bg3); border-radius: 4px; }
+  .q-diff-badge { font-family: var(--font-mono); font-size: 9px; padding: 2px 6px; border-radius: 4px; }
+  .q-status-select {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text2);
+    padding: 2px 5px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .q-delete {
+    background: none; border: none;
+    color: var(--text3); cursor: pointer; font-size: 14px;
+    padding: 2px 4px; border-radius: 4px; transition: color 0.2s;
+    line-height: 1;
+  }
+
+  .q-delete:hover { color: var(--red); }
+
+  /* ─── FLOATING RESET ─── */
+  .reset-btn {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text3);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    z-index: 200;
+  }
+
+  .reset-btn:hover { color: var(--red); border-color: var(--red); background: var(--red-bg); }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ─── EMPTY STATE ─── */
+  .empty-state { padding: 16px 0; font-size: 12px; color: var(--text3); font-style: italic; }
+
+  /* ─── PHASE COLORS ─── */
+  .phase-1 .phase-badge { background: rgba(108,99,255,0.12); color: var(--accent2); }
+  .phase-2 .phase-badge { background: rgba(34,211,160,0.1); color: var(--green); }
+  .phase-3 .phase-badge { background: rgba(245,166,35,0.1); color: var(--amber); }
+  .phase-4 .phase-badge { background: rgba(255,94,94,0.1); color: var(--red); }
+  .phase-5 .phase-badge { background: rgba(78,168,222,0.1); color: var(--blue); }
+  .phase-6 .phase-badge { background: rgba(160,110,255,0.1); color: #a06eff; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .sidebar { width: 220px; }
+    .main { margin-left: 220px; }
+    .hero, .content { padding-left: 28px; padding-right: 28px; }
+  }
+
+  @media (max-width: 680px) {
+    .sidebar { transform: translateX(-100%); }
+    .main { margin-left: 0; }
+    .hero, .content { padding-left: 20px; padding-right: 20px; }
+    .add-question-form { grid-template-columns: 1fr; }
+    .topics-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-tag">// interview prep</div>
+    <div class="logo-title">DSA Roadmap</div>
+  </div>
+  <div class="sidebar-progress">
+    <div class="prog-label">
+      <span>Overall Progress</span>
+      <span id="sidebar-prog-text">0 / 38</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="sidebar-prog-fill" style="width:0%"></div></div>
+  </div>
+  <div class="sidebar-nav" id="sidebar-nav"></div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="hero">
+    <div class="hero-eyebrow">// structured interview preparation</div>
+    <h1>DSA Interview <span>Roadmap</span></h1>
+    <p class="hero-sub">38 topics across 6 phases. Click any topic to expand patterns, must-solve problems, add personal questions, and notes — all saved locally in your browser.</p>
+    <div class="stats-row" id="stats-row">
+      <div class="stat-pill"><div class="stat-num" id="stat-done">0</div><div class="stat-label">Topics<br>Done</div></div>
+      <div class="stat-pill"><div class="stat-num">38</div><div class="stat-label">Total<br>Topics</div></div>
+      <div class="stat-pill"><div class="stat-num">6</div><div class="stat-label">Learning<br>Phases</div></div>
+      <div class="stat-pill"><div class="stat-num" id="stat-q">0</div><div class="stat-label">Questions<br>Added</div></div>
+    </div>
+  </div>
+
+  <div class="content" id="content"></div>
+</main>
+
+<button class="reset-btn" onclick="resetData()">↺ Reset All</button>
+
+<script>
+// ──────────────────────────────
+//  DATA
+// ──────────────────────────────
+const PHASES = [
+  {
+    id: 1, name: "Foundation", time: "2–3 weeks",
+    note: "Master these before anything else. Every advanced topic builds on them.",
+    topics: [
+      { id:"t1", name:"Arrays & Strings", freq:"very-high", diff:"easy",
+        patterns:["Two pointers — opposite ends or same direction","Sliding window — variable/fixed size","Prefix sum — range query in O(1)","Kadane's algorithm — max subarray"],
+        problems:["Two Sum","Best Time to Buy and Sell Stock","Longest Substring Without Repeating Chars","Maximum Subarray","Container With Most Water","Product of Array Except Self","3Sum"] },
+      { id:"t2", name:"Hashing", freq:"very-high", diff:"easy",
+        patterns:["Frequency map — count occurrences","Two Sum trick — complement in hashmap","Anagram grouping — sorted key","Sliding window with frequency map"],
+        problems:["Group Anagrams","Top K Frequent Elements","Subarray Sum Equals K","Longest Consecutive Sequence","Valid Anagram","Word Pattern"] },
+      { id:"t3", name:"Sorting Algorithms", freq:"medium", diff:"easy",
+        patterns:["Merge sort — divide & conquer, stable O(n log n)","Quick sort — partition, average O(n log n)","Counting / radix sort — linear for bounded range","Custom comparator — sort by multiple criteria"],
+        problems:["Sort Colors (Dutch Flag)","Merge Intervals","Kth Largest Element","Largest Number","Meeting Rooms"] },
+      { id:"t4", name:"Recursion & Backtracking", freq:"high", diff:"medium",
+        patterns:["Choose / don't choose — build decision tree","State rollback — undo last choice","Pruning — skip invalid branches early","Permutation vs Combination — order matters or not"],
+        problems:["Subsets","Permutations","Combination Sum","N-Queens","Word Search","Sudoku Solver","Palindrome Partitioning"] },
+      { id:"t5", name:"Linked Lists", freq:"high", diff:"easy",
+        patterns:["Slow / fast pointer — cycle & midpoint detection","In-place reversal — no extra space","Dummy head — simplifies edge cases","Merge two sorted lists"],
+        problems:["Reverse Linked List","Detect Cycle (Floyd's)","Merge Two Sorted Lists","Remove Nth From End","Reorder List","LRU Cache"] },
+    ]
+  },
+  {
+    id: 2, name: "Core Data Structures", time: "2–3 weeks",
+    note: "These appear in 60%+ of interview questions. Know their trade-offs cold.",
+    topics: [
+      { id:"t6", name:"Stack & Queue", freq:"high", diff:"easy",
+        patterns:["Monotonic stack — next greater/smaller element","BFS queue — level-order traversal","Stack for expression evaluation / parsing","Deque — double-ended for sliding window"],
+        problems:["Valid Parentheses","Daily Temperatures","Sliding Window Maximum","Largest Rectangle in Histogram","Min Stack","Implement Queue Using Stacks"] },
+      { id:"t7", name:"Binary Trees", freq:"very-high", diff:"medium",
+        patterns:["DFS pre/in/post order — recursive & iterative","BFS level-order — use queue","LCA — Lowest Common Ancestor","Path sum — track running sum in DFS"],
+        problems:["Maximum Depth","Level Order Traversal","Diameter of Binary Tree","LCA of Binary Tree","Right Side View","Serialize & Deserialize Binary Tree","Binary Tree Maximum Path Sum"] },
+      { id:"t8", name:"Binary Search Trees", freq:"high", diff:"medium",
+        patterns:["Inorder traversal = sorted array","BST property — left < root < right","Insert / Delete maintaining BST","Validate BST — carry min/max bounds"],
+        problems:["Validate BST","Kth Smallest in BST","Insert into BST","Delete Node in BST","Convert Sorted Array to BST","BST Iterator"] },
+      { id:"t9", name:"Heaps / Priority Queue", freq:"high", diff:"medium",
+        patterns:["Top K elements — min-heap of size K","K-way merge — heap on (val, list_idx)","Two heaps — median maintenance","Greedy + heap — scheduling"],
+        problems:["K Closest Points to Origin","Merge K Sorted Lists","Task Scheduler","Find Median from Data Stream","Top K Frequent Words","Reorganize String"] },
+      { id:"t10", name:"Tries (Prefix Trees)", freq:"medium", diff:"medium",
+        patterns:["Insert & search — O(m) per word","Prefix match — stop at common prefix","Word search with wildcard — backtrack","Replace words with shortest prefix"],
+        problems:["Implement Trie","Word Search II","Replace Words","Design Search Autocomplete System","Longest Word in Dictionary"] },
+    ]
+  },
+  {
+    id: 3, name: "Graphs", time: "2 weeks",
+    note: "Graphs trip up most candidates. Learn BFS/DFS first, then layered algorithms.",
+    topics: [
+      { id:"t11", name:"BFS / DFS", freq:"very-high", diff:"medium",
+        patterns:["Visited set — avoid revisiting","Level tracking — BFS distance","Connected components — DFS/Union-Find","Multi-source BFS — start from all sources"],
+        problems:["Number of Islands","Clone Graph","Word Ladder","Pacific Atlantic Water Flow","Rotting Oranges","Surrounded Regions"] },
+      { id:"t12", name:"Topological Sort", freq:"high", diff:"medium",
+        patterns:["Kahn's algorithm — BFS with in-degree","DFS post-order — reverse for topo order","Cycle detection — if not all nodes visited","Dependency resolution pattern"],
+        problems:["Course Schedule","Course Schedule II","Alien Dictionary","Find Order","Parallel Courses"] },
+      { id:"t13", name:"Union Find (DSU)", freq:"medium", diff:"medium",
+        patterns:["Path compression — flatten tree","Union by rank — balance tree","Detect cycle in undirected graph","Dynamic connectivity"],
+        problems:["Redundant Connection","Number of Provinces","Graph Valid Tree","Accounts Merge","Making a Large Island"] },
+      { id:"t14", name:"Shortest Path", freq:"medium", diff:"hard",
+        patterns:["Dijkstra — weighted, no negative edges (min-heap)","Bellman-Ford — negative edges, detect negative cycles","BFS — unweighted graphs O(V+E)","Floyd-Warshall — all-pairs shortest path"],
+        problems:["Network Delay Time","Cheapest Flights Within K Stops","Swim in Rising Water","Path With Minimum Effort","Find the City With Smallest Reachable"] },
+      { id:"t15", name:"Minimum Spanning Tree", freq:"low", diff:"hard",
+        patterns:["Kruskal's — sort edges + DSU","Prim's — greedy from a node using min-heap","Cut property — safe edge crosses a cut","Cycle property — max edge in cycle never in MST"],
+        problems:["Min Cost to Connect All Points","Optimize Water Distribution","Connecting Cities With Minimum Cost"] },
+    ]
+  },
+  {
+    id: 4, name: "Dynamic Programming", time: "3–4 weeks",
+    note: "DP is the highest signal topic for senior roles. Spend the most time here.",
+    topics: [
+      { id:"t16", name:"1D DP", freq:"very-high", diff:"medium",
+        patterns:["Memoization — top-down, cache subproblems","Tabulation — bottom-up, build table","State machine — two/three states (buy, sell, cooldown)","Fibonacci-style — dp[i] = f(dp[i-1], dp[i-2])"],
+        problems:["Climbing Stairs","House Robber","House Robber II","Decode Ways","Jump Game","Jump Game II","Min Cost Climbing Stairs"] },
+      { id:"t17", name:"2D DP / Grid DP", freq:"high", diff:"medium",
+        patterns:["dp[i][j] from neighbors — paths in grid","Path counting — how many ways to reach","Edit distance — insert/delete/replace transitions","Maximal square — square of 1s in matrix"],
+        problems:["Unique Paths","Unique Paths II","Minimum Path Sum","Edit Distance","Maximal Square","Dungeon Game"] },
+      { id:"t18", name:"Knapsack Patterns", freq:"high", diff:"medium",
+        patterns:["0/1 knapsack — include or exclude item","Subset sum — can we reach target weight","Unbounded knapsack — reuse items infinitely","Bounded knapsack — limited item count"],
+        problems:["Partition Equal Subset Sum","Target Sum","Coin Change","Coin Change II","Last Stone Weight II","Ones and Zeroes"] },
+      { id:"t19", name:"String DP", freq:"high", diff:"medium",
+        patterns:["LCS — longest common subsequence","Palindrome DP — expand around center or dp table","Regex/Wildcard — match with ? and *","Distinct subsequences — count ways"],
+        problems:["Longest Common Subsequence","Palindromic Substrings","Longest Palindromic Subsequence","Wildcard Matching","Regular Expression Matching","Distinct Subsequences"] },
+      { id:"t20", name:"Interval DP", freq:"medium", diff:"hard",
+        patterns:["Enumerate split points — dp[i][j] over subarray","Burst balloons — reverse thinking, add last","Matrix chain — cost of multiplying matrices","Merge stones — k stones at a time"],
+        problems:["Burst Balloons","Strange Printer","Minimum Cost to Merge Stones","Zuma Game"] },
+      { id:"t21", name:"DP on Trees / Graphs", freq:"medium", diff:"hard",
+        patterns:["Subtree states — result depends on children","Rerooting technique — two DFS passes","Include/exclude root — choose child or not","Tree diameter — max path through any node"],
+        problems:["Binary Tree Maximum Path Sum","House Robber III","Diameter of Binary Tree","Longest Path With Different Adjacent Chars","Maximum Sum BST in Binary Tree"] },
+    ]
+  },
+  {
+    id: 5, name: "Advanced Techniques", time: "2 weeks",
+    note: "These show up in FAANG-level rounds. Know the pattern, not just the problem.",
+    topics: [
+      { id:"t22", name:"Binary Search (Advanced)", freq:"high", diff:"medium",
+        patterns:["Search on answer — BS over result space not array","Rotated array — identify sorted half","First / last occurrence — lo=mid+1 or hi=mid","Minimize maximum / maximize minimum pattern"],
+        problems:["Search in Rotated Sorted Array","Find Minimum in Rotated Array","Median of Two Sorted Arrays","Koko Eating Bananas","Capacity to Ship Packages","Split Array Largest Sum"] },
+      { id:"t23", name:"Bit Manipulation", freq:"medium", diff:"medium",
+        patterns:["XOR cancels pairs — single number trick","Bit masking — enumerate subsets 2^n","Power of 2 — n & (n-1) == 0","Brian Kernighan — count set bits"],
+        problems:["Single Number","Single Number II","Counting Bits","Missing Number","Reverse Bits","Number of 1 Bits","Sum of Two Integers"] },
+      { id:"t24", name:"Monotonic Stack / Deque", freq:"high", diff:"medium",
+        patterns:["Next greater element — decreasing mono stack","Previous smaller element — increasing mono stack","Largest rectangle — pop when shorter bar found","Sliding window max — decreasing deque"],
+        problems:["Largest Rectangle in Histogram","Trapping Rain Water","Sliding Window Maximum","Remove K Digits","132 Pattern","Sum of Subarray Minimums"] },
+      { id:"t25", name:"Greedy Algorithms", freq:"high", diff:"medium",
+        patterns:["Interval scheduling — sort by end time","Jump game — track max reachable index","Gas station — circular array with prefix sum","Activity selection — always pick earliest finish"],
+        problems:["Jump Game","Jump Game II","Meeting Rooms II","Gas Station","Non-overlapping Intervals","Candy","Task Scheduler"] },
+      { id:"t26", name:"Segment Trees / BITs", freq:"low", diff:"hard",
+        patterns:["Segment tree — range query + point update O(log n)","Lazy propagation — range update O(log n)","Binary Indexed Tree (Fenwick) — prefix sum in O(log n)","Coordinate compression + BIT"],
+        problems:["Range Sum Query Mutable","Count of Smaller Numbers After Self","Falling Squares","Count of Range Sum"] },
+      { id:"t27", name:"Sliding Window (Advanced)", freq:"high", diff:"medium",
+        patterns:["Variable window — shrink when condition violated","Character frequency map — track counts in window","At most K distinct — convert exact to at-most trick","Minimum window — expand right, shrink left"],
+        problems:["Minimum Window Substring","Longest Substring with At Most K Distinct","Permutation in String","Max Consecutive Ones III","Fruits Into Baskets","Subarrays with K Different Integers"] },
+    ]
+  },
+  {
+    id: 6, name: "System Design Patterns", time: "1–2 weeks",
+    note: "Relevant for SDE-2+ roles. Know the why behind each structure, not just the API.",
+    topics: [
+      { id:"t28", name:"LRU / LFU Cache", freq:"very-high", diff:"hard",
+        patterns:["HashMap + DLL — O(1) get and put","Doubly linked node — O(1) delete anywhere","LFU adds frequency bucket — min-freq tracking","OrderedDict in Python — built-in LRU shortcut"],
+        problems:["LRU Cache","LFU Cache","Design In-Memory File System"] },
+      { id:"t29", name:"Design Problems", freq:"medium", diff:"medium",
+        patterns:["Encode state in hashmap","Timestamp-based tracking — sorted events","Object-oriented decomposition","Handle edge cases: empty, full, concurrent"],
+        problems:["Design Hit Counter","Design Twitter","Design Tic-Tac-Toe","Design Underground System","Design Snake Game"] },
+      { id:"t30", name:"Intervals & Sweep Line", freq:"high", diff:"medium",
+        patterns:["Sort by start time — process left to right","Sweep line with events — +1 start, -1 end","Min heap for end times — meeting rooms","Difference array — range add in O(1)"],
+        problems:["Merge Intervals","Insert Interval","Meeting Rooms II","Employee Free Time","My Calendar III"] },
+    ]
+  }
+];
+
+// ──────────────────────────────
+//  STORAGE HELPERS
+// ──────────────────────────────
+const S = {
+  get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+const KEY_DONE    = 'dsa_done_v2';
+const KEY_PROBS   = 'dsa_prob_v2';
+const KEY_NOTES   = 'dsa_notes_v2';
+const KEY_QS      = 'dsa_qs_v2';
+
+let doneTopic  = new Set(S.get(KEY_DONE, []));
+let probDone   = S.get(KEY_PROBS, {});
+let notes      = S.get(KEY_NOTES, {});
+let myQuestions = S.get(KEY_QS, {});
+
+function saveAll() {
+  S.set(KEY_DONE, [...doneTopic]);
+  S.set(KEY_PROBS, probDone);
+  S.set(KEY_NOTES, notes);
+  S.set(KEY_QS, myQuestions);
+}
+
+// ──────────────────────────────
+//  STATS
+// ──────────────────────────────
+function updateStats() {
+  const total = PHASES.reduce((a,p) => a + p.topics.length, 0);
+  const done = doneTopic.size;
+  const pct = (done / total * 100).toFixed(0);
+
+  document.getElementById('sidebar-prog-text').textContent = `${done} / ${total}`;
+  document.getElementById('sidebar-prog-fill').style.width = pct + '%';
+  document.getElementById('stat-done').textContent = done;
+
+  let totalQ = 0;
+  Object.values(myQuestions).forEach(arr => totalQ += arr.length);
+  document.getElementById('stat-q').textContent = totalQ;
+
+  // sidebar phase counts
+  PHASES.forEach(phase => {
+    const el = document.getElementById(`phase-done-${phase.id}`);
+    if (!el) return;
+    const d = phase.topics.filter(t => doneTopic.has(t.id)).length;
+    el.textContent = `${d}/${phase.topics.length}`;
+  });
+}
+
+// ──────────────────────────────
+//  RENDER SIDEBAR NAV
+// ──────────────────────────────
+function renderSidebar() {
+  const nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = PHASES.map(p => `
+    <a class="phase-nav-item" href="#phase-${p.id}" onclick="highlightNav(${p.id})">
+      <span class="phase-nav-label">Phase ${p.id}</span>
+      ${p.name}
+    </a>
+  `).join('');
+}
+
+function highlightNav(id) {
+  document.querySelectorAll('.phase-nav-item').forEach(el => el.classList.remove('active'));
+  const el = document.querySelector(`.phase-nav-item[href="#phase-${id}"]`);
+  if (el) el.classList.add('active');
+}
+
+// ──────────────────────────────
+//  RENDER TOPICS
+// ──────────────────────────────
+function renderAll() {
+  const content = document.getElementById('content');
+  content.innerHTML = PHASES.map(phase => renderPhase(phase)).join('');
+  renderSidebar();
+  updateStats();
+}
+
+function renderPhase(phase) {
+  const topics = phase.topics.map(t => renderTopic(t, phase)).join('');
+  return `
+    <section class="phase-section phase-${phase.id}" id="phase-${phase.id}">
+      <div class="phase-header">
+        <div class="phase-badge">${phase.id}</div>
+        <div class="phase-info">
+          <div class="phase-name">${phase.name}</div>
+          <div class="phase-meta">⏱ ${phase.time} &nbsp;·&nbsp; ${phase.note}</div>
+        </div>
+        <div class="phase-done-count" id="phase-done-${phase.id}">0/${phase.topics.length}</div>
+      </div>
+      <div class="topics-grid">${topics}</div>
+    </section>
+  `;
+}
+
+function freqTag(f) {
+  const map = { 'very-high': ['tag-vh','Very High'], 'high': ['tag-h','High'], 'medium': ['tag-m','Medium'], 'low': ['tag-l','Low'] };
+  const [cls, label] = map[f] || ['tag-l', f];
+  return `<span class="tag ${cls}">${label}</span>`;
+}
+
+function diffTag(d) {
+  return `<span class="tag tag-${d}">${d.charAt(0).toUpperCase()+d.slice(1)}</span>`;
+}
+
+function renderTopic(topic, phase) {
+  const isDone = doneTopic.has(topic.id);
+  return `
+    <div class="topic-card${isDone?' done':''}" id="card-${topic.id}">
+      <div class="topic-card-header">
+        <button class="check-btn" onclick="toggleDone('${topic.id}')" title="Mark as done">✓</button>
+        <div class="topic-title-wrap">
+          <div class="topic-title">${topic.name}</div>
+          <div class="tags">${freqTag(topic.freq)} ${diffTag(topic.diff)}</div>
+        </div>
+      </div>
+      <div class="expand-toggle" onclick="toggleDetail('${topic.id}')">
+        <span class="expand-arrow" id="arr-${topic.id}">▼</span>
+        <span>Patterns · Problems · Questions · Notes</span>
+      </div>
+      <div class="topic-detail" id="detail-${topic.id}">
+        <div class="detail-tabs">
+          <div class="detail-tab active" onclick="switchTab('${topic.id}','patterns',this)">Patterns</div>
+          <div class="detail-tab" onclick="switchTab('${topic.id}','problems',this)">Problems</div>
+          <div class="detail-tab" onclick="switchTab('${topic.id}','questions',this)">My Questions</div>
+          <div class="detail-tab" onclick="switchTab('${topic.id}','notes',this)">Notes</div>
+        </div>
+        ${renderPatternsPane(topic)}
+        ${renderProblemsPane(topic)}
+        ${renderQuestionsPane(topic)}
+        ${renderNotesPane(topic)}
+      </div>
+    </div>
+  `;
+}
+
+function renderPatternsPane(t) {
+  return `
+    <div class="detail-pane active" id="pane-${t.id}-patterns">
+      ${t.patterns.map(p => `<div class="pattern-item"><div class="pattern-dot"></div><span>${p}</span></div>`).join('')}
+    </div>`;
+}
+
+function renderProblemsPane(t) {
+  const items = t.problems.map((p, i) => {
+    const key = `${t.id}-p-${i}`;
+    const checked = probDone[key];
+    return `
+      <div class="problem-row">
+        <div class="prob-check${checked?' checked':''}" onclick="toggleProb('${key}',this)">${checked?'✓':''}</div>
+        <span class="prob-name">${p}</span>
+      </div>`;
+  }).join('');
+  return `<div class="detail-pane" id="pane-${t.id}-problems">${items}</div>`;
+}
+
+function renderQuestionsPane(t) {
+  const qs = myQuestions[t.id] || [];
+  const rows = qs.length === 0
+    ? `<div class="empty-state">No questions added yet. Use the form above to track your practice.</div>`
+    : qs.map((q, i) => renderQuestionRow(t.id, q, i)).join('');
+
+  return `
+    <div class="detail-pane" id="pane-${t.id}-questions">
+      <div class="add-question-form">
+        <input class="q-input" id="qinput-${t.id}" placeholder="Problem name or URL..." />
+        <select class="q-select" id="qplat-${t.id}">
+          <option value="LeetCode">LeetCode</option>
+          <option value="CodeForces">CodeForces</option>
+          <option value="GFG">GFG</option>
+          <option value="HackerRank">HackerRank</option>
+          <option value="InterviewBit">InterviewBit</option>
+          <option value="Other">Other</option>
+        </select>
+        <select class="q-select" id="qdiff-${t.id}">
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+      </div>
+      <button class="add-q-btn" onclick="addQuestion('${t.id}')">+ Add Question</button>
+      <div style="height:12px"></div>
+      <div class="question-list" id="qlist-${t.id}">${rows}</div>
+    </div>`;
+}
+
+function renderQuestionRow(topicId, q, i) {
+  const dotColor = { 'Easy': '#22d3a0', 'Medium': '#f5a623', 'Hard': '#ff5e5e' }[q.diff] || '#9098b0';
+  const diffCls = { 'Easy': 'tag-easy', 'Medium': 'tag-medium', 'Hard': 'tag-hard' }[q.diff] || '';
+  const statusOpts = ['Todo','Attempted','Solved'].map(s =>
+    `<option value="${s}"${q.status===s?' selected':''}>${s}</option>`).join('');
+  return `
+    <div class="question-item" id="qrow-${topicId}-${i}">
+      <div class="q-status-dot" style="background:${dotColor}"></div>
+      <span class="q-name">${q.name}</span>
+      <span class="q-platform">${q.platform}</span>
+      <span class="q-diff-badge ${diffCls}">${q.diff}</span>
+      <select class="q-status-select" onchange="updateQStatus('${topicId}',${i},this.value)">${statusOpts}</select>
+      <button class="q-delete" onclick="deleteQuestion('${topicId}',${i})" title="Delete">×</button>
+    </div>`;
+}
+
+function renderNotesPane(t) {
+  const saved = notes[t.id] || '';
+  return `
+    <div class="detail-pane" id="pane-${t.id}-notes">
+      <textarea class="notes-area" id="notes-${t.id}" placeholder="Write your personal notes here — time complexity, edge cases, insights, revision reminders...">${saved}</textarea>
+      <div style="display:flex; align-items:center;">
+        <button class="save-note-btn" onclick="saveNote('${t.id}')">Save Note</button>
+        <span class="save-indicator" id="saved-${t.id}">✓ Saved</span>
+      </div>
+    </div>`;
+}
+
+// ──────────────────────────────
+//  INTERACTIONS
+// ──────────────────────────────
+function toggleDone(id) {
+  if (doneTopic.has(id)) doneTopic.delete(id);
+  else doneTopic.add(id);
+  saveAll();
+  const card = document.getElementById(`card-${id}`);
+  if (doneTopic.has(id)) {
+    card.classList.add('done');
+    card.querySelector('.topic-title').style.textDecoration = 'line-through';
+  } else {
+    card.classList.remove('done');
+    card.querySelector('.topic-title').style.textDecoration = '';
+  }
+  updateStats();
+}
+
+function toggleDetail(id) {
+  const detail = document.getElementById(`detail-${id}`);
+  const arr = document.getElementById(`arr-${id}`);
+  const isOpen = detail.classList.contains('open');
+  detail.classList.toggle('open', !isOpen);
+  arr.classList.toggle('open', !isOpen);
+}
+
+function switchTab(topicId, tab, el) {
+  const tabs = el.parentElement.querySelectorAll('.detail-tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const panes = ['patterns','problems','questions','notes'];
+  panes.forEach(p => {
+    const pane = document.getElementById(`pane-${topicId}-${p}`);
+    if (pane) pane.classList.toggle('active', p === tab);
+  });
+}
+
+function toggleProb(key, el) {
+  const checked = !probDone[key];
+  probDone[key] = checked;
+  saveAll();
+  el.classList.toggle('checked', checked);
+  el.innerHTML = checked ? '✓' : '';
+  const nameEl = el.nextElementSibling;
+  if (nameEl) {
+    nameEl.style.textDecoration = checked ? 'line-through' : '';
+    nameEl.style.color = checked ? 'var(--text3)' : '';
+  }
+}
+
+function addQuestion(topicId) {
+  const nameEl = document.getElementById(`qinput-${topicId}`);
+  const platEl = document.getElementById(`qplat-${topicId}`);
+  const diffEl = document.getElementById(`qdiff-${topicId}`);
+  const name = nameEl.value.trim();
+  if (!name) { nameEl.style.borderColor = 'var(--red)'; setTimeout(() => nameEl.style.borderColor = '', 1200); return; }
+  if (!myQuestions[topicId]) myQuestions[topicId] = [];
+  myQuestions[topicId].push({ name, platform: platEl.value, diff: diffEl.value, status: 'Todo' });
+  saveAll();
+  nameEl.value = '';
+  // Re-render question list
+  const list = document.getElementById(`qlist-${topicId}`);
+  const qs = myQuestions[topicId];
+  list.innerHTML = qs.map((q, i) => renderQuestionRow(topicId, q, i)).join('');
+  updateStats();
+}
+
+function updateQStatus(topicId, idx, val) {
+  if (!myQuestions[topicId] || !myQuestions[topicId][idx]) return;
+  myQuestions[topicId][idx].status = val;
+  saveAll();
+}
+
+function deleteQuestion(topicId, idx) {
+  if (!myQuestions[topicId]) return;
+  myQuestions[topicId].splice(idx, 1);
+  saveAll();
+  const list = document.getElementById(`qlist-${topicId}`);
+  const qs = myQuestions[topicId];
+  list.innerHTML = qs.length === 0
+    ? `<div class="empty-state">No questions added yet. Use the form above to track your practice.</div>`
+    : qs.map((q, i) => renderQuestionRow(topicId, q, i)).join('');
+  updateStats();
+}
+
+function saveNote(topicId) {
+  const ta = document.getElementById(`notes-${topicId}`);
+  notes[topicId] = ta.value;
+  saveAll();
+  const indicator = document.getElementById(`saved-${topicId}`);
+  indicator.classList.add('show');
+  setTimeout(() => indicator.classList.remove('show'), 2000);
+}
+
+function resetData() {
+  if (!confirm('Reset all progress, notes, and questions? This cannot be undone.')) return;
+  doneTopic.clear();
+  probDone = {};
+  notes = {};
+  myQuestions = {};
+  saveAll();
+  renderAll();
+}
+
+// ──────────────────────────────
+//  SCROLL SPY
+// ──────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id.replace('phase-', '');
+      highlightNav(parseInt(id));
+    }
+  });
+}, { threshold: 0.2 });
+
+// ──────────────────────────────
+//  INIT
+// ──────────────────────────────
+renderAll();
+PHASES.forEach(p => {
+  const el = document.getElementById(`phase-${p.id}`);
+  if (el) observer.observe(el);
+});
+</script>
+</body>
+</html>
